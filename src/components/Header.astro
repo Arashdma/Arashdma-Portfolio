@@ -18,6 +18,8 @@ const resolvedLanguageSwitchHref = languageSwitchHref ?? (isPersian ? base : `${
     <a href={`${resolvedHomeHref}#experience`}>{isPersian ? 'تجربه' : 'Experience'}</a>
     <a href={`${resolvedHomeHref}#contact`}>{isPersian ? 'تماس' : 'Contact'}</a>
     <a href={`${base}resume/arash-daman-afshan-resume.pdf`} download>{isPersian ? 'دانلود رزومه ↓' : 'Resume ↓'}</a>
+    {/* Language switch hidden for now (Persian not promoted yet). Restore to bring it back:
     <a class="language-switcher" href={resolvedLanguageSwitchHref} lang={isPersian ? 'en' : 'fa'} hreflang={isPersian ? 'en' : 'fa'} aria-label={isPersian ? 'Switch to English' : 'Switch to Persian'}>{isPersian ? 'EN' : 'FA'}</a>
+    */}
   </nav>
 </header>
