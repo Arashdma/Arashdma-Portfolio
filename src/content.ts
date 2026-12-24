@@ -38,13 +38,13 @@ const asroonSite = 'https://asroon.ir/';
 export const copy: Record<Locale, Copy> = {
   en: {
     name: 'Arash DamanAfshan',
-    title: 'Arash DamanAfshan | Product manager and builder',
-    description: 'Arash DamanAfshan is a product manager and builder in Tehran, with a background in product design.',
+    title: 'Arash DamanAfshan | Product designer',
+    description: 'Arash DamanAfshan is a product designer in Tehran with nine years of experience.',
     skip: 'Skip to content',
     theme: 'Switch between light and dark',
     otherLanguage: 'نسخه‌ی فارسی',
     intro: [
-      'Hi, I’m <strong>Arash DamanAfshan</strong>, a product manager and builder in Tehran.',
+      'Hi, I’m <strong>Arash DamanAfshan</strong>, a product designer in Tehran.',
       'I started out in product design, and over nine years I’ve worked on sports, fintech, marketplace and SaaS products. These days I use AI to take a problem from its first question to a solution that’s ready to share. What matters most to me is the outcome: what actually gets better for people and for the business.',
       `I’m a product designer at <a href="${karamad}">Karamad Financial Group</a> and a co-founder of <a href="${halafit}">HalaFit</a>, where we’re making it easier for people to count calories and stick to a diet.`,
       'The best way to reach me is <a href="mailto:arashdma@gmail.com">email</a>. I’m also on <a href="https://www.linkedin.com/in/arashdma/">LinkedIn</a>, <a href="https://medium.com/@Arashdma">Medium</a> and <a href="https://dribbble.com/Arashdma">Dribbble</a>, and you can <a href="{resume}">read my résumé</a>.',
@@ -72,13 +72,13 @@ export const copy: Record<Locale, Copy> = {
   },
   fa: {
     name: 'آرش دامن‌افشان',
-    title: 'آرش دامن‌افشان | مدیر و سازنده‌ی محصول',
-    description: 'آرش دامن‌افشان، مدیر و سازنده‌ی محصول در تهران، با پیشینه‌ی طراحی محصول.',
+    title: 'آرش دامن‌افشان | طراح محصول',
+    description: 'آرش دامن‌افشان، طراح محصول در تهران با ۹ سال تجربه.',
     skip: 'رفتن به محتوا',
     theme: 'تغییر حالت روشن و تیره',
     otherLanguage: 'English version',
     intro: [
-      'سلام، من <strong>آرش دامن‌افشان</strong> هستم؛ مدیر و سازنده‌ی محصول در تهران.',
+      'سلام، من <strong>آرش دامن‌افشان</strong> هستم؛ طراح محصول در تهران.',
       'کارم رو با طراحی محصول شروع کردم و توی این ۹ سال روی محصول‌های ورزشی، فین‌تک، مارکت‌پلیس و SaaS کار کردم. این روزها به کمک هوش مصنوعی مسئله رو از اولین سؤال تا رسیدن به یک راه‌حل قابل ارائه جلو می‌برم. چیزی که برام مهمه نتیجه‌ست؛ این‌که آخرش واقعاً چی برای آدم‌ها و کسب‌وکار بهتر شده.',
       `الان طراح محصول <a href="${karamad}">گروه مالی کارآمد</a> هستم و در کنارش هم‌بنیان‌گذار <a href="${halafit}">HalaFit</a>؛ اونجا کمک می‌کنیم کالری‌شماری و رژیم گرفتن برای آدم‌ها آسون‌تر بشه.`,
       'بهترین راه ارتباط با من <a href="mailto:arashdma@gmail.com">ایمیله</a>. توی <a href="https://www.linkedin.com/in/arashdma/">لینکدین</a>، <a href="https://medium.com/@Arashdma">مدیوم</a> و <a href="https://dribbble.com/Arashdma">دریبل</a> هم هستم و <a href="{resume}">رزومه‌م</a> هم اینجاست.',
