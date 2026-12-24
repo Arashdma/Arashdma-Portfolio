@@ -55,7 +55,7 @@ export const copy: Record<Locale, Copy> = {
     experience: {
       title: 'Experience',
       jobs: [
-        { years: '2026–now', company: 'Karamad', href: karamad, role: 'Product Designer' },
+        { years: '2026–now', company: 'Karamad', href: karamad, role: 'Senior Product Designer' },
         { years: '2026–now', company: 'HalaFit', href: halafit, role: 'Co-founder, Product Builder' },
         { years: '2022–2026', company: 'Football360', href: football360, role: 'Senior Product Designer' },
         { years: '2021–2026', company: 'Hamsaa / Ubank', href: hamsaa, role: 'Senior Product Designer, then Product Team Lead' },
@@ -88,7 +88,7 @@ export const copy: Record<Locale, Copy> = {
     experience: {
       title: 'تجربه',
       jobs: [
-        { years: '۲۰۲۶ تا حالا', company: 'کارآمد', href: karamad, role: 'طراح محصول' },
+        { years: '۲۰۲۶ تا حالا', company: 'کارآمد', href: karamad, role: 'طراح ارشد محصول' },
         { years: '۲۰۲۶ تا حالا', company: 'HalaFit', href: halafit, role: 'هم‌بنیان‌گذار و سازنده‌ی محصول' },
         { years: '۲۰۲۲–۲۰۲۶', company: 'فوتبال ۳۶۰', href: football360, role: 'طراح ارشد محصول' },
         { years: '۲۰۲۱–۲۰۲۶', company: 'همسا / یوبانک', href: hamsaa, role: 'طراح ارشد و بعد لید تیم محصول' },
