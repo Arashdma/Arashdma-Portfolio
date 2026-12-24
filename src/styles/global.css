@@ -40,7 +40,7 @@
 
 body {
   margin: 0;
-  padding-block: 40px 96px;
+  padding-block: 40px 48px;
   background: var(--background);
   color: var(--text);
   font: 400 15px/28px 'Inter', 'Vazirmatn', sans-serif;
@@ -209,3 +209,9 @@ button {
   .experience li { grid-template-columns: 1fr auto; gap: 0 16px; padding-block: 8px; }
   .role { grid-row: 2; }
 }
+
+/* Footer */
+.footer { margin-block-start: 72px; color: var(--quiet); font-size: 13px; line-height: 24px; }
+.footer a { color: inherit; }
+.footer a:hover { color: var(--strong); }
+.heart { width: 13px; height: 13px; margin-inline: 2px 4px; vertical-align: -2px; fill: #e5484d; }

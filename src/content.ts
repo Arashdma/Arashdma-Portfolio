@@ -23,8 +23,11 @@ interface Copy {
   work: { title: string; previous: string; next: string };
   cases: { image: ImageMetadata; href: string; title: string; summary: string; alt: string }[];
   experience: { title: string; jobs: { years: string; company: string; href?: string; role: string }[] };
+  footer: { before: string; link: string; after: string };
   notFound: { text: string; home: string };
 }
+
+export const templateUrl = 'https://farsifyui.ir/market/dariush';
 
 const karamad = 'https://karamad.com/';
 const halafit = 'https://halafit.app/';
@@ -64,6 +67,7 @@ export const copy: Record<Locale, Copy> = {
         { years: '2017–2020', company: 'Purple Hachure', role: 'UI/UX Designer' },
       ],
     },
+    footer: { before: 'Based on the', link: 'Dariush template by FarsifyUI', after: 'Original design © its creator.' },
     notFound: { text: 'There’s no page at this address.', home: 'Go to the home page' },
   },
   fa: {
@@ -97,6 +101,7 @@ export const copy: Record<Locale, Copy> = {
         { years: '۲۰۱۷–۲۰۲۰', company: 'Purple Hachure', role: 'طراح UI/UX' },
       ],
     },
+    footer: { before: 'بر اساس', link: 'قالب داریوش از فارسی‌فای', after: 'حق طرح اصلی برای سازنده‌ی اونه.' },
     notFound: { text: 'صفحه‌ای با این آدرس نداریم.', home: 'برگشت به صفحه‌ی اصلی' },
   },
 };
