@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { copy, type Locale } from '../content';
+
+interface Props { locale: Locale }
+
+const { locale } = Astro.props;
+const t = copy[locale];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const resume = `${base}resume/arash-daman-afshan-resume.pdf`;
+---
+
+<BaseLayout locale={locale}>
+  <section class="intro column">
+    <h1 set:html={t.intro[0]} />
+    {t.intro.slice(1).map((text) => <p set:html={text.replace('{resume}', resume)} />)}
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="section-head column">
+      <h2 id="work-title">{t.work.title}</h2>
+    </div>
+    <ul class="cards" data-cards>
+      {t.cases.map((item, index) => (
+        <li>
+          <a class="card" href={item.href}>
+            <Image src={item.image} alt={item.alt} widths={[640, 960]} sizes="(max-width: 560px) 85vw, 480px" format="webp" quality={82} loading={index < 2 ? 'eager' : 'lazy'} />
+            <strong>{item.title}</strong>
+            <span>{item.summary}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="arrows column">
+      <button type="button" data-step="-1" aria-label={t.work.previous}><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg></button>
+      <button type="button" data-step="1" aria-label={t.work.next}><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" /></svg></button>
+    </div>
+  </section>
+
+  <section class="experience column" id="experience" aria-labelledby="experience-title">
+    <div class="section-head"><h2 id="experience-title">{t.experience.title}</h2></div>
+    <ul>
+      {t.experience.jobs.map((job) => (
+        <li>
+          {job.href ? <a href={job.href}>{job.company}</a> : <strong>{job.company}</strong>}
+          <span class="role">{job.role}</span>
+          <span class="years">{job.years}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<script>
+  const cards = document.querySelector<HTMLElement>('[data-cards]');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-step]')];
+  if (cards) {
+    // In RTL, scrollLeft runs from 0 to negative values.
+    const direction = getComputedStyle(cards).direction === 'rtl' ? -1 : 1;
+    const update = () => {
+      const position = Math.abs(cards.scrollLeft);
+      const end = cards.scrollWidth - cards.clientWidth;
+      for (const button of buttons) button.disabled = button.dataset.step === '1' ? position >= end - 2 : position <= 2;
+    };
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const [first, second] = cards.children as unknown as HTMLElement[];
+        const step = Math.abs(second.offsetLeft - first.offsetLeft);
+        cards.scrollBy({
+          left: step * Number(button.dataset.step) * direction,
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        });
+      });
+    }
+    cards.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>

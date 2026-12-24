@@ -1,65 +1,75 @@
 ---
 import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import MotionEnhancer from '../components/MotionEnhancer.astro';
-import SectionReveal from '../components/SectionReveal.astro';
+import { getImage } from 'astro:assets';
+import portrait from '../assets/arash-profile.png';
+import { copy, type Locale } from '../content';
 
 interface Props {
+  locale: Locale;
   title?: string;
-  description?: string;
-  type?: 'website' | 'article';
-  locale?: 'en' | 'fa';
-  languageSwitchHref?: string;
+  noindex?: boolean;
 }
 
-const {
-  locale = 'en',
-  languageSwitchHref,
-  title,
-  description,
-  type = 'website',
-} = Astro.props;
-
-const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
-const isPersian = locale === 'fa';
-const homeHref = isPersian ? `${base}fa/` : base;
-const resolvedLanguageSwitchHref = languageSwitchHref ?? (isPersian ? base : `${base}fa/`);
-const resolvedTitle = title ?? (isPersian ? 'آرش دامن‌افشان — مدیر و سازنده‌ی محصول' : 'Arash DamanAfshan — Product Manager & Builder');
-const resolvedDescription = description ?? (isPersian
-  ? 'پورتفولیوی آرش دامن‌افشان، مدیر و سازنده‌ی محصول با پیشینه‌ی طراحی محصول؛ ساختن محصول با AI، کشف محصول، تجربه‌ی کاربری و سیستم‌های طراحی.'
-  : 'Portfolio of Arash DamanAfshan, a product manager and builder with a product design background — AI-native product building, discovery, UX, and design systems.');
-const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const { locale, noindex = false } = Astro.props;
+const t = copy[locale];
+const title = Astro.props.title ?? t.title;
+const other: Locale = locale === 'fa' ? 'en' : 'fa';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const paths = { en: base, fa: `${base}fa/` };
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const shareImage = await getImage({ src: portrait, width: 640, format: 'jpg' });
 ---
 
 <!doctype html>
-<html lang={locale} dir={isPersian ? 'rtl' : 'ltr'}>
+<html lang={locale} dir={locale === 'fa' ? 'rtl' : 'ltr'}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={resolvedDescription} />
-    <link rel="canonical" href={canonical} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={t.description} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={absolute(paths[locale])} />
+        <link rel="alternate" hreflang="en" href={absolute(paths.en)} />
+        <link rel="alternate" hreflang="fa" href={absolute(paths.fa)} />
+        <link rel="alternate" hreflang="x-default" href={absolute(paths.en)} />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-    <meta property="og:title" content={resolvedTitle} />
-    <meta property="og:description" content={resolvedDescription} />
-    <meta property="og:type" content={type} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content="Arash DamanAfshan" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={absolute(paths[locale])} />
+    <meta property="og:image" content={absolute(shareImage.src)} />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={resolvedTitle} />
-    <meta name="twitter:description" content={resolvedDescription} />
-    <link rel="alternate" hreflang={isPersian ? 'en' : 'fa'} href={resolvedLanguageSwitchHref} />
-    <title>{resolvedTitle}</title>
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
   </head>
   <body>
-    <MotionEnhancer />
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <Header locale={locale} homeHref={homeHref} languageSwitchHref={resolvedLanguageSwitchHref} />
-    <main id="main-content">
-      <slot />
-    </main>
-    <Footer locale={locale} homeHref={homeHref} />
-    <SectionReveal />
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="header column">
+      <a class="header__name" href={paths[locale]}>{t.name}</a>
+      <div class="header__tools">
+        <a class="tool" href={paths[other]} lang={other} hreflang={other} aria-label={t.otherLanguage}>{other.toUpperCase()}</a>
+        <button class="tool" type="button" data-theme-toggle aria-label={t.theme}>
+          <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" /><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" /></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <script>
+      const root = document.documentElement;
+      document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+        const current = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch {}
+      });
+    </script>
   </body>
 </html>

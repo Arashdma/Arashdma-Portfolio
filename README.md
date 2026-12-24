@@ -9,7 +9,6 @@ Personal portfolio website for Arash DamanAfshan, a product manager and builder 
 - [Astro](https://astro.build/)
 - TypeScript
 - Plain CSS
-- Markdown content collections
 - GitHub Pages
 
 ## Run locally
@@ -30,34 +29,23 @@ npm run preview
 
 ```text
 src/
-├── components/       Reusable site components
-├── content/work/     Case-study content in Markdown
-├── pages/            Homepage and case-study routes
-└── styles/           Global design system and responsive styles
-public/
-├── images/           Profile and project imagery
-└── resume/           Downloadable resume
+├── content.ts        All copy, in English and Persian
+├── components/Home.astro   The one page both languages share
+├── layouts/          Document head, header, theme switch
+├── assets/           Project images (resized to WebP at build)
+├── fonts/            Inter and Vazirmatn
+├── pages/            / (English), /fa/ (Persian), 404
+└── styles/           global.css
+public/resume/        Downloadable resume
 ```
 
 ## Update the portfolio
 
-### Case studies
-
-Edit or add Markdown files in `src/content/work/`. Each case study uses frontmatter for its title, company, role, year, cover image, external article link, and display order. The shared route in `src/pages/work/[...slug].astro` renders the detail page.
-
-### Profile and experience
-
-Homepage experience entries and social links live in `src/pages/index.astro`. Header and footer navigation are maintained in `src/components/Header.astro` and `src/components/Footer.astro`.
-
-### Images and resume
-
-Place public assets in `public/images/` or `public/resume/`. Files in `public/` are copied directly into the final static build.
+Text, links, case studies and experience are all in `src/content.ts`; change both `en` and `fa`. Case studies link to Medium. The old `/work/*` addresses redirect there from `astro.config.mjs`.
 
 ## GitHub Pages deployment
 
-The repository includes a GitHub Actions workflow at `.github/workflows/deploy.yml`. Pushes to `main` build the site with the repository base path and deploy the generated `dist/` directory to GitHub Pages.
-
-For a manual static upload, build with the repository base path:
+GitHub Pages serves the built files at the root of `main`. Build with the repository base path:
 
 ```bash
 BASE_PATH=/Arashdma-Portfolio ASTRO_TELEMETRY_DISABLED=1 npm run build
