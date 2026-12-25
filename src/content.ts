@@ -1,5 +1,6 @@
 // All site copy lives here. Links inside `intro` are plain HTML; {resume} becomes the résumé URL.
 import type { ImageMetadata } from 'astro';
+import kooshi from './assets/kooshi-medium.png';
 import hamgozar from './assets/hamgozar-medium.png';
 import sarzarb from './assets/football360-sarzarb.png';
 import asroon from './assets/asroon-medium.png';
@@ -7,6 +8,7 @@ import asroon from './assets/asroon-medium.png';
 export type Locale = 'en' | 'fa';
 
 export const caseUrls = {
+  kooshi: 'https://medium.com/@Arashdma/i-asked-where-my-money-went-three-days-later-it-was-an-app-e9ca4f3fae4c',
   hamgozar: 'https://medium.com/@Arashdma/hamgozar-turning-phone-based-mall-services-into-a-trackable-operations-platform-5f6df3fb73c7',
   sarzarb: 'https://medium.com/@Arashdma/sarzarb-designing-football-360s-short-form-video-experience-18ea75b792d3',
   asroon: 'https://medium.com/design-bootcamp/case-study-redesigning-the-plp-to-increase-the-clarity-in-pricing-277079999363',
@@ -51,6 +53,7 @@ export const copy: Record<Locale, Copy> = {
     ],
     work: { title: 'Some of my case studies', previous: 'Previous case study', next: 'Next case study' },
     cases: [
+      { image: kooshi, href: caseUrls.kooshi, title: 'Kooshi', summary: 'An offline app that reads your bank statement and shows where the money went', alt: 'Kooshi’s face with round glasses, next to “Where’s my money?” in Persian and English' },
       { image: hamgozar, href: caseUrls.hamgozar, title: 'HamGozar', summary: 'Service requests for shopping malls, tracked in one place', alt: 'HamGozar’s shop-owner app on a phone' },
       { image: sarzarb, href: caseUrls.sarzarb, title: 'Sarzarb', summary: 'Short football videos for Football360', alt: 'Sarzarb on the Football360 home screen and in full screen' },
       { image: asroon, href: caseUrls.asroon, title: 'Asroon', summary: 'A price list that’s easier to compare, for a metal marketplace', alt: 'Asroon’s product list with its filters' },
@@ -85,6 +88,7 @@ export const copy: Record<Locale, Copy> = {
     ],
     work: { title: 'بعضی از کیس‌استادی‌های من', previous: 'کیس‌استادی قبلی', next: 'کیس‌استادی بعدی' },
     cases: [
+      { image: kooshi, href: caseUrls.kooshi, title: 'کوشی', summary: 'اپ آفلاینی که از روی صورت‌حساب می‌گه پولت کجا رفته', alt: 'صورت کوشی با عینک گرد کنار جمله‌ی «پولم کوش؟»' },
       { image: hamgozar, href: caseUrls.hamgozar, title: 'هم‌گذر', summary: 'درخواست‌های خدمات مجتمع تجاری، همه یک‌جا و قابل پیگیری', alt: 'اپ هم‌گذر برای مغازه‌دارها روی گوشی' },
       { image: sarzarb, href: caseUrls.sarzarb, title: 'سرضرب', summary: 'ویدیوهای کوتاه فوتبالی در فوتبال ۳۶۰', alt: 'سرضرب در صفحه‌ی اصلی فوتبال ۳۶۰ و در حالت تمام‌صفحه' },
       { image: asroon, href: caseUrls.asroon, title: 'آسرون', summary: 'لیست قیمتی که راحت‌تر مقایسه می‌شه، برای بازار آهن', alt: 'لیست محصولات آسرون کنار فیلترها' },
